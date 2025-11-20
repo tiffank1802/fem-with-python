@@ -4,7 +4,7 @@ import datetime
 import numpy as np
 from os.path import basename, join, splitext, isfile
 
-from _netcdf import NetCDFFile
+from ._netcdf import NetCDFFile
 from femlib.constants import *
 from femlib.data import Step, StepRepository
 from femlib.mesh import Mesh
@@ -582,4 +582,4 @@ if __name__ == '__main__':
     steps = f.get_steps()
     for step in steps.values():
         for frame in step.frames:
-            print step.name, frame.time, frame.increment
+            print (step.name, frame.time, frame.increment)

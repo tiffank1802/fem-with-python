@@ -278,9 +278,9 @@ if __name__ == '__main__':
     nodes, vertices = f.get_nodes()
 
     time = f.steps['Step 1'].frames[-1].value
-    print time
+    print( time)
     fo = f.get_field_output(1, -1)
     u = fo['U']
-    print u.get_data(sort=True)
+    print( u.get_data(sort=True))
     e = fo['E']
-    print e.get_data(sort=True)
+    print( e.get_data(sort=True))

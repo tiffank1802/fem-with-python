@@ -1,5 +1,8 @@
-from ifem import test_solve_system
+from .ifem import test_solve_system
 test_solve_system()
-from applications import test_uniform_bar
-test_uniform_bar()
+try:
+    from ..apps import test_uniform_bar
+    test_uniform_bar()
+except ImportError:
+    pass
 

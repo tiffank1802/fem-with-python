@@ -102,9 +102,22 @@ from operator import mul
 from mmap import mmap, ACCESS_READ
 
 import numpy as np
-from numpy.compat import asbytes, asstr
-from numpy import fromstring, ndarray, dtype, empty, array, asarray
-from numpy import little_endian as LITTLE_ENDIAN
+# Define compatibility functions for newer NumPy versions
+def asbytes(s):
+    if isinstance(s, bytes):
+        return s
+    return s.encode('utf-8')
+
+def asstr(s):
+    if isinstance(s, str):
+        return s
+    return s.decode('utf-8')
+from numpy import frombuffer, ndarray, dtype, empty, array, asarray
+# Define compatibility function for older fromstring
+def fromstring(string, dtype, sep=''):
+    return frombuffer(string, dtype=dtype)
+# Define compatibility for little_endian
+LITTLE_ENDIAN = '<'  # '<' for little-endian, '>' for big-endian
 
 
 ABSENT       = asbytes('\x00\x00\x00\x00\x00\x00\x00\x00')

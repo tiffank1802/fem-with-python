@@ -1,7 +1,7 @@
 from math import sqrt
 import numpy as np
 
-from shapefun import LinearGaussLegendre1D
+from .shapefun import LinearGaussLegendre1D
 
 ROOT3 = sqrt(3.)
 
@@ -184,7 +184,7 @@ def Element(type='Link2', coeff=None):
         from myelement import QuadraticElement
         klasses.append(QuadraticElement)
     except ImportError:
-        print 'myelement module not imported'
+        print ('myelement module not imported')
     for klass in klasses:
         if type.lower() == klass.name.lower():
             break

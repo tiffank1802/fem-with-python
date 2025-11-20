@@ -2,7 +2,7 @@ import sys
 import logging
 import numpy as np
 
-from numerix import aslist
+from .numerix import aslist
 
 __all__ = ['solve_system', 'simplemesh', 'display_truss']
 DOFS = {'x': 0, 'y': 1, 'z': 2}
@@ -129,7 +129,7 @@ def solve_system(nodes, vertices, elements, connect, k, bcs, cfs,
             Fbc[i] = X * bc
 
         else:
-            raise ValueError('unknown bc_method {0}'.format(method))
+            raise ValueError('unknown bc_method {0}'.format(bc_method))
 
     u = np.linalg.solve(Kbc, Fbc)
     r = np.dot(K, u) - F
@@ -193,12 +193,17 @@ def display_truss(points, connect, filename=None, color='g', co=False,
 
     if len(points.shape) == 1:
         points = np.reshape(points, (-1, 2))
+    
+    # Ensure overlay has correct shape if provided
+    if overlay is not None and len(overlay.shape) == 1:
+        overlay = np.reshape(overlay, (-1, 2))
 
     point_sets = [(points, color, label)]
     altx = alty = None
     if overlay is not None:
         if overlay.shape != points.shape:
-            error('points and overlay must have same shape')
+            logging.error('points and overlay must have same shape')
+            raise ValueError('points and overlay must have same shape')
         point_sets.append((overlay, oc, ol))
         altx = overlay[:, 0]
         alty = overlay[:, 1]

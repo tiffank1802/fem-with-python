@@ -1,10 +1,11 @@
 import re
 import numpy as np
 from collections import OrderedDict
-import StringIO
+from io import StringIO
 
-from numerix import aslist, midpoint
-from constants import *
+
+from .numerix import aslist, midpoint
+from .constants import *
 
 __all__ = ['Mesh']
 
@@ -494,15 +495,15 @@ def isstr(a):
 if __name__ == '__main__':
     f = lambda x: x
     nodes, vertices, elements, connect = genmesh_1d(0, 1, 4)
-    print connect
+    print (connect)
     nodes, vertices, elements, connect = genmesh_1d(0, 1, 4, order=2)
-    print connect
+    print (connect)
 
     mesh = Mesh(0, 1, 4, block='Block-1')
     mesh.extend(1, 2, order=2, block='Block-2')
     try:
         mesh.ElementBlock(elements='all')
-        print 'failed'
+        print ('failed')
     except ValueError:
         # should fail
-        print 'success!'
+        print ('success!')
